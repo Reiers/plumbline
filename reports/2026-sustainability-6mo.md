@@ -119,8 +119,7 @@ The umbrella repo [Reiers/plumbline](https://github.com/Reiers/plumbline) carrie
 - **v1.0** (2026-08-03): faucet, Calix, SP, monitor; symptom-driven structure.
 - **v1.1** (2026-10-06): retired SP t0144416; API-key table and abuse triage; §5.3 Curio machine registration lost (from the 2026-10-01 incident).
 - **v1.2** (2026-11-02): §5.5 sectors unreachable after storage maintenance (from the 2026-10-12 incident); SP maintenance must be announced 24 h ahead.
-- **v1.3** (2026-11-02, merged with M5c dry run): structural pass, per-service install-monitor-recover-rotate sections tightened.
-- _v1.4 planned for M6 close:_ final successor-operator pass, bump on grant-close.
+- **v1.3** (2026-11-02, merged with M5c dry run): structural pass, per-service install-monitor-recover-rotate sections tightened. **This is the grant-close baseline for a successor operator.**
 
 **Successor-operability dry run (M5c)** executed and published: [2026-11-successor-operability-dryrun.md](./2026-11-successor-operability-dryrun.md). Method: a disposable Ubuntu 24.04 container, no production files or secrets, the public docs as the only input. Finding: with the docs as they stood that morning a second operator would have reached a working surface, but only by improvising around 18 gaps (missing Node version in the install step, Caddy-vs-nginx confusion, five undocumented `.env` keys, a backup job that did not exist, a key-rotation step that relied on Foundry, Calix env-var names and paths that were wrong, among others). Every gap was fixed in-tree and a timed rebuild from the corrected docs went from empty host to every service serving in **5 minutes 21 seconds**, with a real drip from the rebuilt faucet verified at 62 seconds afterwards. Three things remain explicitly out of scope and need the primary operator's access: Cloudflare account steps, live Curio-cluster SP recovery, and the nv-upgrade audit refresh. Those are called out in both the runbook and the dry-run report.
 
@@ -158,7 +157,7 @@ The grant's M5 added two public on-ramps that did not exist at the start:
 - A public uptime monitor built from scratch during the grant (M2) that did not exist for this surface before — see §2 and §7.
 - nv29 Solstice validated in 37 minutes against a 24 h target — see §6.
 - A public Builder API v1 and its documentation, shipped in M5 — see §8.
-- Three incident post-mortems, four runbook revisions (v1.0 → v1.3, with v1.4 on grant close), one timed successor-operability dry run — see §4 and §7.
+- Three incident post-mortems, four runbook revisions (v1.0 → v1.3), one timed successor-operability dry run — see §4 and §7.
 - A full public operations record (every monthly report, every incident, every runbook change, every Karma milestone update) that a reviewer or a successor can read end-to-end — see §11.
 
 Reviewers get infrastructure at operating cost and the public artifacts on top of it; a successor gets a surface they can pick up from public docs alone.
