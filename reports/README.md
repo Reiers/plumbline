@@ -2,10 +2,17 @@
 
 Public operations record for Plumbline, as committed in [SLO.md §4](../SLO.md#4-public-reporting).
 
+## Grant close-out
+
+| Document | Covers |
+| --- | --- |
+| [2026-sustainability-6mo.md](./2026-sustainability-6mo.md) | **ProPGF Batch 3 grant-close report — Jul to Dec 2026.** Per-service uptime, drip volumes, nv29 validation, builder on-ramp adoption, cost-vs-value, successor-operability. |
+
 ## Monthly operations reports
 
 | Month | Report | Headline |
 | --- | --- | --- |
+| November 2026 | [2026-11.md](./2026-11.md) | All availability SLOs met. Calix 100%, faucet 99.93%, SP 99.99%. M5 Builder API v1 + mainnet preview shipped. |
 | October 2026 | [2026-10.md](./2026-10.md) | Faucet and Calix above target. Planned storage maintenance on the SP test target (Oct 12 to 16); all sectors recovered. |
 | September 2026 | [2026-09.md](./2026-09.md) | nv29 Solstice validated 37 min after activation. All availability SLOs met. |
 | August 2026 | [2026-08.md](./2026-08.md) | First month under SLO v1.0. All availability SLOs met despite a 5h host network loss. |
